@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:todo_app/app/responsive_body.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:todo_app/features/todos/presentation/todo_notifier.dart';
 import 'package:go_router/go_router.dart';
@@ -12,38 +13,43 @@ class HomeScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(title: const Text("To-Do App")),
 
-      body: ListView.builder(
-        itemCount: tasks.length,
-        itemBuilder: (context, index) {
-          final task = tasks[index];
+      body: ResponsiveBody(
+        child: ListView.builder(
+          padding: const EdgeInsets.only(top: 8, bottom: 96),
+          itemCount: tasks.length,
+          itemBuilder: (context, index) {
+            final task = tasks[index];
 
-          return ListTile(
-            trailing: IconButton(
-              icon: const Icon(Icons.delete_outline),
-              tooltip: 'Delete task',
-              onPressed: () {
-                ref.read(todoProvider.notifier).deleteTask(index);
-              },
-            ),
-            onTap: () {
-              context.push('/taskDetails', extra: task);
-            },
-            leading: Checkbox(
-              value: task.isCompleted,
-              onChanged: (_) {
-                ref.read(todoProvider.notifier).toggleCompletion(index);
-              },
-            ),
-            title: Text(
-              task.title,
-              style: TextStyle(
-                decoration: task.isCompleted
-                    ? TextDecoration.lineThrough
-                    : TextDecoration.none,
+            return ListTile(
+              trailing: IconButton(
+                icon: const Icon(Icons.delete_outline),
+                tooltip: 'Delete task',
+                onPressed: () {
+                  ref.read(todoProvider.notifier).deleteTask(index);
+                },
               ),
-            ),
-          );
-        },
+              onTap: () {
+                context.push('/taskDetails', extra: task);
+              },
+              leading: Checkbox(
+                value: task.isCompleted,
+                onChanged: (_) {
+                  ref.read(todoProvider.notifier).toggleCompletion(index);
+                },
+              ),
+              title: Text(
+                task.title,
+                maxLines: 3,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  decoration: task.isCompleted
+                      ? TextDecoration.lineThrough
+                      : TextDecoration.none,
+                ),
+              ),
+            );
+          },
+        ),
       ),
 
       floatingActionButton: FloatingActionButton(

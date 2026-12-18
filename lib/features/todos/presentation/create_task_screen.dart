@@ -29,39 +29,47 @@ class _CreateTaskScreenState extends ConsumerState<CreateTaskScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text("Create Task")),
-      body: Form(
-        key: formKey,
-        child: Column(
-          children: [
-            TextFormField(
-              controller: titleController,
-              decoration: const InputDecoration(labelText: 'Enter task here'),
-              validator: (value){
-                if(value ==null || value.trim().isEmpty){
-                  return 'Please enter the task name ';
-                }
-                return null;
-              },
-            ),
-            TextFormField(
-              controller: descriptionController,
-              decoration: const InputDecoration(labelText: "Description"),
-            ),
+      body: SingleChildScrollView(
+        padding: const EdgeInsets.all(20),
+        child: Form(
+          key: formKey,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              TextFormField(
+                controller: titleController,
+                decoration: const InputDecoration(labelText: 'Enter task here'),
+                validator: (value) {
+                  if (value == null || value.trim().isEmpty) {
+                    return 'Please enter the task name ';
+                  }
+                  return null;
+                },
+              ),
+              const SizedBox(height: 16),
+              TextFormField(
+                controller: descriptionController,
+                minLines: 3,
+                maxLines: 6,
+                decoration: const InputDecoration(labelText: "Description"),
+              ),
 
-            ElevatedButton(
-              onPressed: () {
-                if(formKey.currentState?.validate() ?? false){
-                  final todo = Todo(
-                    title: titleController.text.trim(),
-                    description: descriptionController.text.trim(),
-                  );
-                  ref.read(todoProvider.notifier).addTask(todo);
-                  context.pop();
-                }
-              },
-              child: const Text('Create'),
-            ),
-          ],
+              const SizedBox(height: 24),
+              ElevatedButton(
+                onPressed: () {
+                  if (formKey.currentState?.validate() ?? false) {
+                    final todo = Todo(
+                      title: titleController.text.trim(),
+                      description: descriptionController.text.trim(),
+                    );
+                    ref.read(todoProvider.notifier).addTask(todo);
+                    context.pop();
+                  }
+                },
+                child: const Text('Create'),
+              ),
+            ],
+          ),
         ),
       ),
     );

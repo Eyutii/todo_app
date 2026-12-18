@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:todo_app/domain/todo.dart';
 import 'package:todo_app/features/todos/presentation/todo_notifier.dart';
+import 'package:go_router/go_router.dart';
 
 class CreateTaskScreen extends ConsumerStatefulWidget {
   const CreateTaskScreen({super.key});
@@ -55,6 +56,7 @@ class _CreateTaskScreenState extends ConsumerState<CreateTaskScreen> {
                     description: descriptionController.text.trim(),
                   );
                   ref.read(todoProvider.notifier).addTask(todo);
+                  context.pop();
                 }
               },
               child: const Text('Create'),

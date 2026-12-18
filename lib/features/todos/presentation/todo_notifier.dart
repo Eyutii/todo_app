@@ -10,6 +10,13 @@ class TodoNotifier extends Notifier<List<Todo>> {
   void addTask(Todo todo) {
     state = [todo, ...state];
   }
+
+  void deleteTask(int index) {
+    final updatedTasks = [...state];
+    updatedTasks.removeAt(index);
+    state = updatedTasks;
+  }
+
   void toggleCompletion(int index){
     final task = state[index];
 

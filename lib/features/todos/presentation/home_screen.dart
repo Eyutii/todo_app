@@ -18,6 +18,13 @@ class HomeScreen extends ConsumerWidget {
           final task = tasks[index];
 
           return ListTile(
+            trailing: IconButton(
+              icon: const Icon(Icons.delete_outline),
+              tooltip: 'Delete task',
+              onPressed: () {
+                ref.read(todoProvider.notifier).deleteTask(index);
+              },
+            ),
             onTap: () {
               context.push('/taskDetails', extra: task);
             },

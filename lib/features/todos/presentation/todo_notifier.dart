@@ -10,6 +10,20 @@ class TodoNotifier extends Notifier<List<Todo>> {
   void addTask(Todo todo) {
     state = [todo, ...state];
   }
+  void toggleCompletion(int index){
+    final task = state[index];
+
+    final updatedTask = task.copyWith(
+      isCompleted: !task.isCompleted,
+    );
+
+    final updatedTasks = [...state];
+
+    updatedTasks[index] = updatedTask;
+    state = updatedTasks;
+
+
+  }
 }
 
 final todoProvider = NotifierProvider<TodoNotifier, List<Todo>>(

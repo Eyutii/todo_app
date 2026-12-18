@@ -17,7 +17,25 @@ class HomeScreen extends ConsumerWidget {
         itemBuilder: (context, index) {
           final task = tasks[index];
 
-          return ListTile(title: Text(task.title));
+          return ListTile(
+            onTap: () {
+              context.push('/taskDetails', extra: task);
+            },
+            leading: Checkbox(
+              value: task.isCompleted,
+              onChanged: (_) {
+                ref.read(todoProvider.notifier).toggleCompletion(index);
+              },
+            ),
+            title: Text(
+              task.title,
+              style: TextStyle(
+                decoration: task.isCompleted
+                    ? TextDecoration.lineThrough
+                    : TextDecoration.none,
+              ),
+            ),
+          );
         },
       ),
 

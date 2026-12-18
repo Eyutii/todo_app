@@ -21,12 +21,36 @@ class HomeScreen extends ConsumerWidget {
             final task = tasks[index];
 
             return ListTile(
-              trailing: IconButton(
-                icon: const Icon(Icons.delete_outline),
-                tooltip: 'Delete task',
-                onPressed: () {
-                  ref.read(todoProvider.notifier).deleteTask(index);
-                },
+              trailing: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  IconButton(
+                    icon: const Icon(Icons.edit_outlined),
+                    tooltip: 'Edit task',
+                    onPressed: () => context.push('/editTask', extra: task),
+                  ),
+                  IconButton(
+                    icon: const Icon(Icons.delete_outline),
+                    tooltip: 'Delete task',
+                    onPressed: () {
+                      final notifier = ref.read(todoProvider.notifier);
+                      notifier.deleteTask(index);
+
+                      final messenger = ScaffoldMessenger.of(context);
+                      messenger.clearSnackBars();
+                      messenger.showSnackBar(
+                        SnackBar(
+                          content: const Text('Task deleted'),
+                          duration: const Duration(seconds: 5),
+                          action: SnackBarAction(
+                            label: 'Undo',
+                            onPressed: () => notifier.restoreTask(task, index),
+                          ),
+                        ),
+                      );
+                    },
+                  ),
+                ],
               ),
               onTap: () {
                 context.push('/taskDetails', extra: task);

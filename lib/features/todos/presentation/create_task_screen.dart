@@ -6,7 +6,9 @@ import 'package:todo_app/features/todos/presentation/todo_notifier.dart';
 import 'package:go_router/go_router.dart';
 
 class CreateTaskScreen extends ConsumerStatefulWidget {
-  const CreateTaskScreen({super.key});
+  const CreateTaskScreen({super.key, this.todo});
+
+  final Todo? todo;
 
   @override
   ConsumerState<CreateTaskScreen> createState() {
@@ -20,6 +22,13 @@ class _CreateTaskScreenState extends ConsumerState<CreateTaskScreen> {
   final formKey = GlobalKey<FormState>();
 
   @override
+  void initState() {
+    super.initState();
+    titleController.text = widget.todo?.title ?? '';
+    descriptionController.text = widget.todo?.description ?? '';
+  }
+
+  @override
   void dispose() {
     titleController.dispose();
     descriptionController.dispose();
@@ -29,7 +38,9 @@ class _CreateTaskScreenState extends ConsumerState<CreateTaskScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text("Create Task")),
+      appBar: AppBar(
+        title: Text(widget.todo == null ? 'Create Task' : 'Edit Task'),
+      ),
       body: ResponsiveBody(
         child: SingleChildScrollView(
           padding: const EdgeInsets.symmetric(vertical: 20),
@@ -63,15 +74,25 @@ class _CreateTaskScreenState extends ConsumerState<CreateTaskScreen> {
                 ElevatedButton(
                   onPressed: () {
                     if (formKey.currentState?.validate() ?? false) {
-                      final todo = Todo(
-                        title: titleController.text.trim(),
-                        description: descriptionController.text.trim(),
-                      );
-                      ref.read(todoProvider.notifier).addTask(todo);
+                      final notifier = ref.read(todoProvider.notifier);
+                      final original = widget.todo;
+                      final title = titleController.text.trim();
+                      final description = descriptionController.text.trim();
+                      if (original == null) {
+                        notifier.addTask(
+                          Todo(title: title, description: description),
+                        );
+                      } else {
+                        notifier.updateTask(
+                          original,
+                          title: title,
+                          description: description,
+                        );
+                      }
                       context.pop();
                     }
                   },
-                  child: const Text('Create'),
+                  child: Text(widget.todo == null ? 'Create' : 'Save Changes'),
                 ),
               ],
             ),

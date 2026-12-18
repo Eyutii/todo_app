@@ -16,5 +16,10 @@ final router = GoRouter(
       redirect: (context, state) => state.extra is Todo ? null : '/',
       builder: (context, state) => TodoDetailsScreen(todo: state.extra as Todo),
     ),
+    GoRoute(
+      path: '/editTask',
+      redirect: (context, state) => state.extra is Todo ? null : '/',
+      builder: (context, state) => CreateTaskScreen(todo: state.extra as Todo),
+    ),
   ],
 );

@@ -1,0 +1,67 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:todo_app/domain/todo.dart';
+import 'package:todo_app/features/todos/presentation/todo_notifier.dart';
+
+class CreateTaskScreen extends ConsumerStatefulWidget {
+  const CreateTaskScreen({super.key});
+
+  @override
+  ConsumerState<CreateTaskScreen> createState() {
+    return _CreateTaskScreenState();
+  }
+}
+
+class _CreateTaskScreenState extends ConsumerState<CreateTaskScreen> {
+  final titleController = TextEditingController();
+  final descriptionController = TextEditingController();
+  final formKey = GlobalKey<FormState>();
+
+  @override
+  void dispose() {
+    titleController.dispose();
+    descriptionController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text("Create Task")),
+      body: Form(
+        key: formKey,
+        child: Column(
+          children: [
+            TextFormField(
+              controller: titleController,
+              decoration: const InputDecoration(labelText: 'Enter task here'),
+              validator: (value){
+                if(value ==null || value.trim().isEmpty){
+                  return 'Please enter the task name ';
+                }
+                return null;
+              },
+            ),
+            TextFormField(
+              controller: descriptionController,
+              decoration: const InputDecoration(labelText: "Description"),
+            ),
+
+            ElevatedButton(
+              onPressed: () {
+                if(formKey.currentState?.validate() ?? false){
+                  final todo = Todo(
+                    title: titleController.text.trim(),
+                    description: descriptionController.text.trim(),
+                  );
+                  ref.read(todoProvider.notifier).addTask(todo);
+                }
+              },
+              child: const Text('Create'),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
